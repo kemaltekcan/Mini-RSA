@@ -7,7 +7,7 @@ An RSA implementation built from scratch: Euclid, extended Euclid, modular inver
 ## Quick start
 
 ```bash
-python main.py --data data     # runs every core task on the team data
+python main.py --data data     # runs every core task on the team data (team data not included)
 python -m pytest               # runs the tests
 python attack.py               # breaks the weak key (extension b)
 ```
@@ -32,12 +32,6 @@ Requires Python 3.11+. Only the standard library is used (and matplotlib for plo
 A = 00, B = 01, …, Z = 25, space = 26. Blocks of 4 characters, the last block padded with spaces; each block is read as one 8-digit number ("HELP" → 07041115 = 7041115).
 
 ## Results (team data P3D)
-
-- p = 37057, q = 24407, e = 257, n = 904450199, d = 165394049
-- Check: d · e mod (p − 1)(q − 1) = 1
-- Decrypted ciphertext: **BITS AND BYTES**
-- Weak key n = 47698337 is factored by trial division; the recovered message is **EULER WAS HERE**
-- The Fermat test (base 2) is fooled by 341 = 11 · 31 and 561 = 3 · 11 · 17
 - Timing of trial division: 7 digits 0.0002 s, 9 digits 0.0014 s, 11 digits 0.0161 s, 13 digits 0.1645 s (about 10 times more for every 2 extra digits)
 
 ## Theory checks (tests)
@@ -50,7 +44,3 @@ A = 00, B = 01, …, Z = 25, space = 26. Blocks of 4 characters, the last block 
 
 - Done: (b) breaking the weak key (attack.py), timing experiment (plot_times.py, factor_times.png)
 - Not done: (a) CRT decryption, (c) Miller–Rabin
-
-## AI use
-
-Declared in `docs/ai_use_declaration.md`.
